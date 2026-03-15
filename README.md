@@ -1,71 +1,60 @@
-# SoundCode
+# 🎵 SoundCode
 
-**SoundCode** adds configurable sound effects to your VS Code actions, creating a rich, interactive coding environment similar to the OperaGX browser experience.
+Elevate your coding experience with professional-grade sound effects. **SoundCode** transforms every keypress, tab switch, and terminal command into a tactile, auditory feedback loop that makes coding feel more responsive and engaging.
 
-## Features
+![SoundCode Banner](https://raw.githubusercontent.com/apoorvnema/SoundCode/main/images/banner.png)
 
-- 🔊 **Rich Sound Events**: Sounds for typing, switching tabs, saving files, terminal actions, and more.
-- 🎨 **Sound Themes**: Toggle between built-in themes or create your own.
-- 🛠️ **Project Themes**: Store themes in your project (`.vscode/soundcode/themes/`) to share with your team.
-- 🚀 **Performance Optimized**: Lightweight sound playback with intelligent throttling.
-- 🔇 **Quick Toggle**: Mute/Unmute directly from the status bar.
+## ✨ Features
 
-## Supported Events
+- **Mechanical Feedback**: High-quality "Mechanical Default" theme for that perfect tactile feel.
+- **Context-Aware Sounds**: Unique soundscapes for typing, enter keys, spacebars, tab operations (open/close/switch), and more.
+- **Integrated Sidebar Editor**: No complex JSON editing! Customize your sounds directly from the VS Code sidebar.
+- **Randomized Typing**: Assign multiple sound files to "typing" for a natural, non-repetitive acoustic experience.
+- **Intelligent Throttling**: Sounds won't overload your ears during fast typing.
+- **Workspace-Specific Themes**: Create custom themes that travel with your project in the `.vscode` folder.
 
-- **Typing**: Randomised mechanical or sci-fi clicks.
-- **Tabs**: Open, close, and switch.
-- **Files**: Create, delete, and save.
-- **Diagnostics**: Alerts for errors and warnings.
-- **Terminal**: Open and close sounds.
-- **Explorer**: Sounds when switching sidebar views.
+## 🛠️ Customization
 
-## Built-in Themes
+SoundCode provides a native, menu-integrated experience for creating your own soundscapes.
 
-- **Mechanical Keyboard**: Classic clack and click sounds.
-- **Retro Computer**: Early hardware 8-bit vibes.
-- **Cyberpunk**: High-tech synth and glitch effects.
-- **Minimal Clicks**: Discrete, non-distracting feedback.
+1.  **Open the SoundCode Explorer** in the activity bar.
+2.  **Create a New Theme**: Use the "Add" icon in the Actions panel.
+3.  **Customize Events**: Expand your custom theme and click on any event (e.g., *Typing*, *Enter*) to select your own `.wav` or `.mp3` files.
+4.  **Manage Files**: Browse and assign sounds directly from the sidebar. Files are automatically copied to your theme directory.
 
-## Custom Themes
+## 🎹 Supported Events
 
-To create a custom theme:
-1. Run command `SoundCode: Create New Sound Theme`.
-2. Enter your theme name.
-3. Place your `.wav` files into the generated folder inside `.vscode/soundcode/themes/`.
-4. Update `theme.json` to map your files to events.
+- **Typing**: Randomized sounds for standard keys.
+- **System Keys**: Distinct sounds for *Enter* and *Spacebar*.
+- **Tabs**: Feedback for *Open*, *Close*, *Switch*, and *Replace*.
+- **Persistence**: Sounds for *File Save*.
+- **Environment**: *Terminal Open/Close*, *Explorer* interaction, and *Git* actions.
+- **Status**: Audio cues for *Success*, *Failure*, *Warning*, and *Error*.
 
-## Settings
+## ⚙️ Configuration
 
-Customize your experience in VS Code Settings under `soundcode`:
-- `soundcode.enabled`: Toggle all sounds.
-- `soundcode.activeTheme`: Select your theme.
-- `soundcode.enableTypingSound`: Toggle typing audio.
-- ...and more for every individual event.
-
-## Installation & Usage
-
-1. Open the Repository in VS Code.
-2. Press `F5` to run the extension in development mode.
-3. Open a file and start typing!
-
-## Development
-
-### Requirements
-- Node.js (v16+)
-- VS Code (v1.74+)
-
-### Build
-```bash
-npm install
-npm run compile
-```
+| Setting | Description | Default |
+| :--- | :--- | :--- |
+| `soundcode.enabled` | Global toggle for all sounds. | `true` |
+| `soundcode.activeTheme` | Swaps between Mechanical and Custom themes. | `Mechanical Default` |
+| `soundcode.typingMinInterval` | Prevents overlapping sounds during hyper-fast typing. | `35ms` |
 
 ---
 
-### Support local development
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Donate-yellow.svg)](https://www.buymeacoffee.com/)
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Support-pink.svg)](https://github.com/sponsors/)
+## 🏗️ Development & Contribution
 
-## License
+If you'd like to contribute or build from source:
 
-[MIT License](LICENSE)
+1.  Clone the repository: `git clone https://github.com/apoorvnema/SoundCode.git`
+2.  Install dependencies: `npm install`
+3.  Run the build: `npm run compile`
+4.  Press `F5` in VS Code to launch the extension development host.
+
+---
+
+## 📜 License
+
+SoundCode is released under the [MIT License](LICENSE).
+
+---
+*Made with ❤️ for the developer community.*

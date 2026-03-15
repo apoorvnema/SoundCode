@@ -3,13 +3,21 @@
   "displayName": "SoundCode",
   "description": "Configurable sound effects for VS Code actions.",
   "version": "1.0.0",
-  "publisher": "SoundCodeTeam",
+  "publisher": "apoorvnema",
   "engines": {
     "vscode": "^1.89.0"
   },
   "categories": [
     "Other"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apoorvnema/SoundCode.git"
+  },
+  "homepage": "https://github.com/apoorvnema/SoundCode#readme",
+  "bugs": {
+    "url": "https://github.com/apoorvnema/SoundCode/issues"
+  },
   "activationEvents": [
     "onStartupFinished"
   ],
