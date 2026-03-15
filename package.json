@@ -4,6 +4,7 @@
   "description": "Configurable sound effects for VS Code actions.",
   "version": "1.0.0",
   "publisher": "apoorvnema",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.89.0"
   },
