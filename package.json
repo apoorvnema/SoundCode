@@ -1,0 +1,191 @@
+{
+  "name": "soundcode",
+  "displayName": "SoundCode",
+  "description": "Configurable sound effects for VS Code actions.",
+  "version": "1.0.0",
+  "publisher": "SoundCodeTeam",
+  "engines": {
+    "vscode": "^1.89.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "soundcode-explorer",
+          "title": "SoundCode",
+          "icon": "$(music)"
+        }
+      ]
+    },
+    "views": {
+      "soundcode-explorer": [
+        {
+          "id": "soundcode-themes",
+          "name": "Themes",
+          "icon": "$(list-unordered)"
+        },
+        {
+          "id": "soundcode-actions",
+          "name": "Actions",
+          "icon": "$(play)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "soundcode.selectTheme",
+        "title": "SoundCode: Select Theme"
+      },
+      {
+        "command": "soundcode.toggleMute",
+        "title": "SoundCode: Toggle Mute"
+      },
+      {
+        "command": "soundcode.createTheme",
+        "title": "SoundCode: Create New Sound Theme"
+      },
+      {
+        "command": "soundcode.openThemeFolder",
+        "title": "SoundCode: Open Theme Folder"
+      },
+      {
+        "command": "soundcode.reloadThemes",
+        "title": "SoundCode: Reload Themes"
+      },
+      {
+        "command": "soundcode.testSound",
+        "title": "SoundCode: Test Sound"
+      },
+      {
+        "command": "soundcode.diagnosticBeep",
+        "title": "SoundCode: Diagnostic Beep"
+      },
+      {
+        "command": "soundcode.editTheme",
+        "title": "SoundCode: Edit Custom Theme",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "soundcode.openCustomThemeFolder",
+        "title": "SoundCode: Open Custom Themes Folder"
+      },
+      {
+        "command": "soundcode.deleteTheme",
+        "title": "SoundCode: Delete Custom Theme",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "soundcode.pickSoundKey",
+        "title": "Pick Sound File"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "soundcode.editTheme",
+          "when": "view == soundcode-themes && viewItem == customTheme",
+          "group": "inline"
+        },
+        {
+          "command": "soundcode.deleteTheme",
+          "when": "view == soundcode-themes && viewItem == customTheme",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "title": "SoundCode Configuration",
+      "properties": {
+        "soundcode.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable SoundCode completely."
+        },
+        "soundcode.activeTheme": {
+          "type": "string",
+          "default": "Mechanical Default",
+          "description": "Name of the active sound theme."
+        },
+        "soundcode.enableTypingSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable typing sounds."
+        },
+        "soundcode.enableTabSwitchSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable tab switch sounds."
+        },
+        "soundcode.enableTabOpenSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable tab open sounds."
+        },
+        "soundcode.enableTabCloseSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable tab close sounds."
+        },
+        "soundcode.enableFileSaveSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable file save sounds."
+        },
+        "soundcode.enableTerminalSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable terminal sounds."
+        },
+        "soundcode.enableGitSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable git/SCM sounds."
+        },
+        "soundcode.enableDiagnosticsSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable diagnostics (error/warning) sounds."
+        },
+        "soundcode.enableExplorerSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable explorer/sidebar sounds."
+        },
+        "soundcode.typingMinInterval": {
+          "type": "number",
+          "default": 35,
+          "description": "Minimum interval between typing sounds in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.89.0",
+    "@types/glob": "^8.0.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "glob": "^8.0.3",
+    "mocha": "^10.1.0",
+    "typescript": "^4.9.3",
+    "@vscode/test-electron": "^2.2.0"
+  }
+}
